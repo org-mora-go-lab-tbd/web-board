@@ -10,7 +10,7 @@ test("4. mock 명령으로 실행한 환경에서 기본 mock 계정으로 로�
   for (const provider of ["kakao", "google"] as const) {
     await page.goto("/login");
     await page.getByRole("link", { name: provider === "kakao" ? "카카오로 시작하기" : "Google로 시작하기" }).click();
-    await page.waitForURL(`${MOCK_APP_OAUTH_URL}/${provider}/authorize?**`);
+    await page.waitForURL(`${MOCK_APP_OAUTH_URL}/${provider === "kakao" ? "api/broker/web-board" : provider}/authorize?**`);
     await expect(page.getByLabel("계정 ID")).toHaveValue(`mock-${provider}-user`);
     await expect(page.getByLabel("닉네임")).toHaveValue("Mock User");
     await expect(page.getByLabel("이메일")).toHaveValue(`mock-${provider}@example.com`);

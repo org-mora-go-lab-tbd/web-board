@@ -73,7 +73,7 @@ const server = createServer(async (request, response) => {
   const url = new URL(request.url, `http://localhost:${PORT}`);
   if (url.pathname === "/health") return send(response, 200, { ok: true });
 
-  const [, provider, action] = url.pathname.split("/");
+  const [, provider, action] = url.pathname.replace(/^\/api\/broker\/web-board\//, "/kakao/").split("/");
   if (!PROVIDERS.has(provider)) return send(response, 404, { error: "unknown_provider" });
 
   if (action === "authorize" && request.method === "GET") {

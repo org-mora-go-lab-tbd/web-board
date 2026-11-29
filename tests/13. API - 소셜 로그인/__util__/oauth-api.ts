@@ -14,7 +14,7 @@ export async function startOAuthByApi(api: APIRequestContext, provider: Provider
 // Approves the mock consent form and returns the app callback URL carrying `code` and `state`.
 export async function approveConsentByApi(api: APIRequestContext, authorizeUrl: URL, account: OAuthAccount) {
   const params = authorizeUrl.searchParams;
-  const provider = authorizeUrl.pathname.split("/")[1];
+  const provider = authorizeUrl.pathname.startsWith("/api/broker/web-board/") ? "kakao" : authorizeUrl.pathname.split("/")[1];
   const response = await api.post(`${authorizeUrl.origin}/${provider}/approve`, {
     form: {
       client_id: params.get("client_id") ?? "",

@@ -60,7 +60,7 @@ npm run mock                 # http://localhost:3200
 
 | 변수 | 발급 위치 |
 | --- | --- |
-| `KAKAO_CLIENT_ID`, `KAKAO_CLIENT_SECRET` | [Kakao Developers](https://developers.kakao.com) → 내 애플리케이션 → 앱 키(REST API 키) / 보안(Client Secret) |
+| `API_AUTH_URL`, `API_AUTH_SECRET` | api-auth 운영 주소와 web-board 전용 브로커 시크릿 |
 | `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | [Google Cloud Console](https://console.cloud.google.com/apis/credentials) → OAuth 클라이언트 ID(웹 애플리케이션) |
 
 각 콘솔에 아래 Redirect URI를 등록합니다. 배포 환경에서는 도메인을 바꿔 등록하고, 프록시 뒤에서 실행하면 `APP_URL`(예: `https://board.example.com`)을 설정하세요.
