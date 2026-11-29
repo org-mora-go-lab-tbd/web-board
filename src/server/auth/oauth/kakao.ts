@@ -13,14 +13,17 @@ type KakaoUser = {
 // https://developers.kakao.com/docs/latest/ko/kakaologin/rest-api
 export function kakaoProvider(): OAuthProvider {
   const env = process.env;
+  const broker = env.API_AUTH_URL
+    ? new URL("/api/broker/web-board/", env.API_AUTH_URL)
+    : null;
   return {
     id: "kakao",
-    clientId: env.KAKAO_CLIENT_ID ?? "",
-    clientSecret: env.KAKAO_CLIENT_SECRET ?? "",
+    clientId: broker ? "web-board" : env.KAKAO_CLIENT_ID ?? "",
+    clientSecret: broker ? env.API_AUTH_SECRET ?? "" : env.KAKAO_CLIENT_SECRET ?? "",
     authorizeUrl:
-      env.KAKAO_AUTHORIZE_URL || "https://kauth.kakao.com/oauth/authorize",
-    tokenUrl: env.KAKAO_TOKEN_URL || "https://kauth.kakao.com/oauth/token",
-    userInfoUrl: env.KAKAO_USERINFO_URL || "https://kapi.kakao.com/v2/user/me",
+      broker ? new URL("authorize", broker).href : env.KAKAO_AUTHORIZE_URL || "https://kauth.kakao.com/oauth/authorize",
+    tokenUrl: broker ? new URL("token", broker).href : env.KAKAO_TOKEN_URL || "https://kauth.kakao.com/oauth/token",
+    userInfoUrl: broker ? new URL("userinfo", broker).href : env.KAKAO_USERINFO_URL || "https://kapi.kakao.com/v2/user/me",
     // Kakao grants the consent items configured in the developer console, so no scope is sent.
     authorizeParams: {},
     parseProfile: (json) => {
