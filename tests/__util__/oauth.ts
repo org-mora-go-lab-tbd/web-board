@@ -23,7 +23,7 @@ export const providerButton = (page: Page, provider: Provider) =>
 // Clicks the provider button on the current page and waits for the mock consent screen.
 export async function openProviderConsent(page: Page, provider: Provider) {
   await providerButton(page, provider).click();
-  await page.waitForURL(`${MOCK_OAUTH_URL}/${provider}/authorize?**`);
+  await page.waitForURL(`${MOCK_OAUTH_URL}/${provider === "kakao" ? "api/broker/web-board" : provider}/authorize?**`);
 }
 
 // Fills the mock consent screen and approves (or denies) it.

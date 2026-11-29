@@ -9,7 +9,7 @@ test("1. GET /api/auth/oauth/{provider}는 인가 URL로 302 리다이렉트하�
 }) => {
   for (const provider of ["kakao", "google"] as const) {
     const { response, authorizeUrl, state } = await startOAuthByApi(request, provider);
-    expect(`${authorizeUrl.origin}${authorizeUrl.pathname}`).toBe(`${MOCK_OAUTH_URL}/${provider}/authorize`);
+    expect(`${authorizeUrl.origin}${authorizeUrl.pathname}`).toBe(`${MOCK_OAUTH_URL}/${provider === "kakao" ? "api/broker/web-board" : provider}/authorize`);
     expect(authorizeUrl.searchParams.get("redirect_uri")).toBe(
       `${BASE_URL}/api/auth/oauth/${provider}/callback`,
     );
